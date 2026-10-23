@@ -90,7 +90,6 @@ mrgoonie/claudekit-skills better-auth
 resend/email-best-practices email-best-practices
 shadcn/ui shadcn
 tanstack-skills/tanstack-skills tanstack-table
-vasilyu1983/ai-agents-public ai-ml-data-science
 vercel-labs/agent-skills vercel-composition-patterns
 vercel-labs/agent-skills vercel-react-best-practices
 vercel-labs/agent-skills web-design-guidelines

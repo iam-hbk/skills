@@ -21,10 +21,21 @@ grouped="$(awk '!/^#/ && NF >= 2 {
   skills[$1] = skills[$1] " " $2
 } END { for (i = 1; i <= n; i++) print order[i] skills[order[i]] }' "$manifest")"
 
+failed=()
+
 while read -r source names; do
   [ -n "${source:-}" ] || continue
   args=()
   for name in $names; do args+=(--skill "$name"); done
   # </dev/null: otherwise npx reads the rest of the list from stdin and the loop stops early.
-  npx -y skills add "$source" -g "${args[@]}" -y "$@" </dev/null
+  # One source failing (deleted repo, network blip) must not skip every source after it.
+  if ! npx -y skills add "$source" -g "${args[@]}" -y "$@" </dev/null; then
+    echo "install.sh: failed to install from $source" >&2
+    failed+=("$source")
+  fi
 done <<< "$grouped"
+
+if [ "${#failed[@]}" -gt 0 ]; then
+  echo "install.sh: ${#failed[@]} source(s) failed: ${failed[*]}" >&2
+  exit 1
+fi
