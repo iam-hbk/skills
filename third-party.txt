@@ -28,12 +28,12 @@ emilkowalski/skill emil-design-eng
 emilkowalski/skill improve-animations
 emilkowalski/skill review-animations
 emilkowalski/skills ask-sonner
-enesgules/dotfiles optimise-github-actions
+enesgules/stack optimise-github-actions
 flornkm/skills prefer-container-queries
-getsentry/cli sentry-cli
 https://github.com/coderabbitai/skills.git#v1.1.1 autofix
 https://github.com/diffusionstudio/lottie.git#v1.0.0 text-to-lottie
 https://github.com/dmmulroy/anti-slop.git#v0.1.2 install-anti-slop
+https://github.com/getsentry/cli/tree/main/packages/cli/plugins/sentry-cli/skills/sentry-cli sentry-cli
 https://github.com/giuseppe-trisciuoglio/developer-kit.git#v4.0.1 drizzle-orm-patterns
 https://github.com/mattpocock/skills.git#v1.3.1 ask-matt
 https://github.com/mattpocock/skills.git#v1.3.1 code-review
