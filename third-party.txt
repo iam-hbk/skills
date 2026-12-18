@@ -36,6 +36,8 @@ https://github.com/diffusionstudio/lottie.git#v1.0.0 text-to-lottie
 https://github.com/dmmulroy/anti-slop.git#v0.1.2 install-anti-slop
 https://github.com/getsentry/cli/tree/main/packages/cli/plugins/sentry-cli/skills/sentry-cli sentry-cli
 https://github.com/giuseppe-trisciuoglio/developer-kit.git#v4.0.1 drizzle-orm-patterns
+https://github.com/Leonxlnx/taste-skill.git#v2.6.0 design-taste-frontend
+https://github.com/Leonxlnx/taste-skill.git#v2.6.0 taste-copywriting
 https://github.com/mattpocock/skills.git#v1.3.1 ask-matt
 https://github.com/mattpocock/skills.git#v1.3.1 code-review
 https://github.com/mattpocock/skills.git#v1.3.1 codebase-design
