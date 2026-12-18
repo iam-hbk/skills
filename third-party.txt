@@ -28,6 +28,7 @@ emilkowalski/skill emil-design-eng
 emilkowalski/skill improve-animations
 emilkowalski/skill review-animations
 emilkowalski/skills ask-sonner
+emilkowalski/skills ui-research
 enesgules/stack optimise-github-actions
 flornkm/skills prefer-container-queries
 https://github.com/coderabbitai/skills.git#v1.1.1 autofix
