@@ -1,0 +1,3 @@
+# `npx skills add -p` and `npx skills update -p` install here while they edit skills-lock.json.
+/.agents/
+/.claude/skills/

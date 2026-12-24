@@ -1,41 +1,36 @@
 #!/usr/bin/env bash
-# Installs this repo's skills plus every third-party skill in third-party.txt,
-# for the current user. Extra arguments go to `npx skills add` (e.g. -a claude-code -a codex).
+# Installs this repo's skills plus every third-party skill in skills-lock.json,
+# for the current user. Extra arguments go to `skills add` (e.g. -a claude-code -a codex).
 # Usage, from a checkout of this repo:  scripts/install.sh [-a <agent> ...]
+#
+# Third-party skills come from the exact commits in skills-lock.json. If a file doesn't
+# match its recorded hash, nothing from that source repo is installed.
 set -euo pipefail
 
+# Pinned too, so an install never runs a CLI release nobody here has tried.
+cli="skills@${SKILLS_CLI_VERSION:-1.12.2}"
 self="${SKILLS_REPO:-iam-hbk/skills}"
-manifest="$(cd "$(dirname "$0")/.." && pwd)/third-party.txt"
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+failed=0
 
 # Skip the self-install while skills/ is empty: `skills add` exits non-zero on a repo with no skills.
-if ls "$(dirname "$0")/../skills"/*/SKILL.md >/dev/null 2>&1; then
-  npx -y skills add "$self" -g --skill '*' -y "$@"
+if ls "$repo/skills"/*/SKILL.md >/dev/null 2>&1; then
+  npx -y "$cli" add "$self" -g --skill '*' -y "$@" </dev/null
 fi
 
-[ -f "$manifest" ] || exit 0
+# `skills install` only restores into a project, so restore into a temporary one and
+# install globally from there. A source that fails is reported and the rest still install.
+stage="$(mktemp -d)"
+trap 'rm -rf "$stage"' EXIT
+cp "$repo/skills-lock.json" "$stage/"
+(cd "$stage" && npx -y "$cli" install --frozen-lockfile -a universal </dev/null) || failed=1
+if ls "$stage/.agents/skills"/*/SKILL.md >/dev/null 2>&1; then
+  npx -y "$cli" add "$stage/.agents/skills" -g --skill '*' -y "$@" </dev/null || failed=1
+fi
 
-# One `skills add` per source with every skill from it, so each repo is cloned once
-# instead of once per line; many lines share a repo.
-grouped="$(awk '!/^#/ && NF >= 2 {
-  if (!($1 in skills)) order[++n] = $1
-  skills[$1] = skills[$1] " " $2
-} END { for (i = 1; i <= n; i++) print order[i] skills[order[i]] }' "$manifest")"
+node "$repo/scripts/skill-overrides.mjs" || failed=1
 
-failed=()
-
-while read -r source names; do
-  [ -n "${source:-}" ] || continue
-  args=()
-  for name in $names; do args+=(--skill "$name"); done
-  # </dev/null: otherwise npx reads the rest of the list from stdin and the loop stops early.
-  # One source failing (deleted repo, network blip) must not skip every source after it.
-  if ! npx -y skills add "$source" -g "${args[@]}" -y "$@" </dev/null; then
-    echo "install.sh: failed to install from $source" >&2
-    failed+=("$source")
-  fi
-done <<< "$grouped"
-
-if [ "${#failed[@]}" -gt 0 ]; then
-  echo "install.sh: ${#failed[@]} source(s) failed: ${failed[*]}" >&2
+if [ "$failed" -ne 0 ]; then
+  echo "install.sh: some skills were not installed, see the errors above" >&2
   exit 1
 fi

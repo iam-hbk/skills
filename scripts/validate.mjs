@@ -1,11 +1,17 @@
 #!/usr/bin/env node
 // Checks every skills/<name>/SKILL.md against the cross-agent Agent Skills format
 // that `npx skills` installs. Errors break installs for every agent; warnings mark
-// content only some agents understand. Usage: node scripts/validate.mjs [skills-dir]
+// content only some agents understand. Also checks that every third-party skill in
+// skills-lock.json is pinned and that auto-skills.txt stays small and names real skills.
+// Usage: node scripts/validate.mjs [skills-dir]
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { ownSkills, readLock, readModes } from "./lib.mjs";
 
 const root = resolve(process.argv[2] ?? "skills");
+const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const MAX_AUTO = 25;
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const SHARED_KEYS = new Set(["name", "description", "license", "compatibility", "metadata", "allowed-tools"]);
 const AGENT_SPECIFIC = [
@@ -75,7 +81,22 @@ for (const dir of dirs) {
   }
 }
 
+const lock = readLock(repo);
+for (const [name, entry] of Object.entries(lock)) {
+  if (!/^[0-9a-f]{40}$/.test(entry.commit ?? "")) errors.push(`skills-lock.json: ${name} has no pinned commit`);
+  if (!/^[0-9a-f]{64}$/.test(entry.computedHash ?? "")) errors.push(`skills-lock.json: ${name} has no content hash`);
+}
+
+const modes = readModes(repo);
+const known = new Set([...ownSkills(repo), ...Object.keys(lock)]);
+for (const [name, mode] of modes) {
+  if (!known.has(name)) errors.push(`auto-skills.txt: ${name} is not in skills/ or skills-lock.json`);
+  if (mode !== "auto" && mode !== "helper") errors.push(`auto-skills.txt: ${name} has unknown mode "${mode}"`);
+}
+const auto = [...modes.values()].filter((mode) => mode === "auto").length;
+if (auto > MAX_AUTO) errors.push(`auto-skills.txt: ${auto} auto skills, max ${MAX_AUTO}; make one manual or a helper`);
+
 for (const w of warnings) console.log(`warn   ${w}`);
 for (const e of errors) console.log(`ERROR  ${e}`);
-console.log(`${dirs.length} skills, ${errors.length} errors, ${warnings.length} warnings`);
+console.log(`${dirs.length} own skills, ${Object.keys(lock).length} third-party, ${auto} auto, ${errors.length} errors, ${warnings.length} warnings`);
 process.exit(errors.length ? 1 : 0);
