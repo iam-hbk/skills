@@ -1,0 +1,52 @@
+# Which skills agents may pick up on their own. Every installed skill not listed
+# here is manual only: you call it with /<name>.
+#
+# One per line: <skill> [helper]
+#   (nothing)  auto: name and description are always in context
+#   helper     name only, no description: another skill here loads it by name
+#
+# Keep the auto list at 25 or fewer; scripts/validate.mjs fails above that.
+# scripts/install.sh writes this into Claude Code's skillOverrides setting.
+
+# Mine
+product-film
+
+# Ways of working
+diagnosing-bugs
+grilling
+tdd
+
+# UI, kept to four general ones
+better-interface
+emil-design-eng
+frontend-design
+ui-research
+
+# Libraries I use in most projects
+ai-sdk
+better-auth
+drizzle-orm-patterns
+email-best-practices
+sentry-cli
+shadcn
+tanstack-query-best-practices
+tanstack-router-best-practices
+tanstack-start-best-practices
+tanstack-table
+turborepo
+vercel-react-best-practices
+
+# Loaded by better-interface (and by /interface-review, /variant, /break, /build-design)
+better-accessibility helper
+better-colors helper
+better-layout helper
+better-typography helper
+better-ui helper
+better-writing helper
+
+# Loaded by /implement, /improve-codebase-architecture, /grill-with-docs and /wayfinder
+code-review helper
+codebase-design helper
+domain-modeling helper
+prototype helper
+research helper
