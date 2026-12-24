@@ -87,6 +87,10 @@ stays on that tag; the others follow their repo's default branch when you update
 The Cloudflare skills are not here because they come with Cloudflare's plugin for
 Claude. For an agent without that plugin, add them from `cloudflare/skills`.
 
+Convex skills are not here either. They belong in each Convex project, where
+`npx convex ai-files install` adds them and `npx convex ai-files update` keeps
+them current.
+
 ### Claude Code cloud sessions
 
 Cloud sessions don't see your local `~/.claude/skills`. Add this to the cloud
