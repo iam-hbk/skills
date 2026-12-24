@@ -1,6 +1,6 @@
 ---
 name: product-film
-description: Make a product launch film, explainer, promo or app demo video in code (Remotion/React), with AI voice-over, music, sound design and several language versions, reviewed with the client until it lands. Use this whenever someone wants a video for their product, app, startup or brand ("make a launch video", "explainer for our app", "promo with voice-over", "animate our UI", "a French version of the film", "add music to the video", "the voice sounds robotic", "the music is off-beat"), even if they don't say Remotion, and also when revising an existing code-made video's script, voice, music, pacing or delivery.
+description: Make a product launch film, explainer, promo or app demo video in code (Remotion/React), with AI voice-over, music, sound design and several language versions, reviewed with the client until it lands. Use this whenever someone wants a video for their product, app, startup or brand ("make a launch video", "explainer for our app", "promo with voice-over", "animate our UI", "a French version of the film", "add music to the video", "the voice sounds robotic", "the music is off-beat"), even if they don't say Remotion, and also when revising an existing code-made video's script, voice, music, pacing or delivery. Also use it for any film, teaser, social cut, voice-over or score in a project that keeps a video direction doc or a Remotion `video/` folder.
 ---
 
 # Product film
@@ -18,6 +18,28 @@ Read the reference that matches the step you're on:
 - `references/music-and-sound.md`: score briefs, one master for every cut, effects in key, loudness
 - `references/remotion-architecture.md`: the code patterns (timeline from the read, real app UI, measuring the DOM, morphs, 3D)
 - `references/delivery.md`: renders, encodes, review pages, storage, what doesn't work
+
+## The project's brand file
+
+This skill holds how to make films; each project holds only what is true of
+its own brand. Before anything else, look for the project's direction doc:
+`docs/video-direction.md`, `docs/ux/video-direction.md`, or any
+`video-direction.md`. When it exists:
+
+- Read it first, with the README and hand-off notes in the film's folder
+  (usually `video/README.md`, `video/HANDOFF.md`) and the brand doc if there
+  is one (`docs/brand.md`). They cover the beat sheet, where each part lives
+  and how to rebuild.
+- Follow it over the defaults below, and build on the film code that is there
+  instead of starting over.
+- When the client approves or rejects something, add the rule, the reason and
+  a decisions-log line to it in the same change.
+
+When there is none, create it from the template at the end of
+`references/craft.md` once the first choices are made. Keep it to the brand
+(how the name is said, tagline, claims, voices, score key, where the logo
+source lives, project commands). Anything that would help every film belongs
+in this skill instead. A project needs no film skill of its own.
 
 Bundled scripts (Python 3 + numpy/scipy/soundfile; ffmpeg; Node 18+). They
 find ffmpeg through `$FFMPEG` (e.g. `FFMPEG="npx remotion ffmpeg"` when only
@@ -37,9 +59,9 @@ else, decide, do, and say what you decided.
 1. **Brief and ground truth.** Find what the product really does (code,
    product docs, a capability contract) and what's only planned. Find the
    brand: name, how it's said, tagline, colours, type, logo files, any design
-   system. Find the owner's existing direction doc if there is one (a
-   `video-direction.md` or similar) and follow it.
-2. **Script.** One line of narration per scene; every claim maps to a shipped
+   system. Read the project's brand file (above) if it has one.
+2. **Script.** Write it from a brief (who it's for, the tension, the promise,
+   the voice), not as a tour of the interface. One line of narration per scene; every claim maps to a shipped
    capability and to what the scene shows. Keep it plain and specific: no
    superlatives, no swipes at alternatives.
 3. **Voice audition.** Several candidate voices reading the same real passage,
@@ -51,16 +73,16 @@ else, decide, do, and say what you decided.
 5. **Music.** Two or three 30-second directions as samples; wait for the pick.
    Generate one master take, then conform it to every cut by whole bars.
    Check tempo and key with `audio_check.py`; tune pitched effects to the key.
-6. **Render, master, check.** Full renders, loudness mastering (−16 LUFS, true
+6. **Render, master, check.** Stills of every changed moment in each format
+   (16:9 and 9:16) first. Then full renders, loudness mastering (−16 LUFS, true
    peak under −1 dBTP), frames pulled from the finished file, speech-to-text
    on new narration. Then send.
 7. **Deliver and keep it watchable.** Web-size files in the chat, a
    phone-friendly page with every language version, full-quality masters where
    the client can download them. Commit the sources (script, voice clips,
    manifests, score master) so the film can be rebuilt.
-8. **Write down the taste.** When the client approves or rejects something,
-   record the rule and the reason in the project's direction doc (see the
-   template at the end of `references/craft.md`). The next film starts there.
+8. **Write down the taste.** Record what was approved or rejected, and why,
+   in the project's brand file. The next film starts there.
 
 ## Defaults that came from client feedback
 
@@ -86,6 +108,10 @@ them. Each one exists because the opposite was tried and rejected.
   hoping a regeneration reproduces it.
 - **Brand names are said the owner's way in every language**, enforced by
   spelling in the text sent to the voice engine and verified by STT.
+- **One take per language, never edited by hand.** Read the whole script in one
+  request and fix pacing in the request, not in the audio
+  (`references/voice.md`).
+- **Never redraw or retype the logo.** Import the brand's own source file.
 - **Adapt taglines, don't translate them**: catchy and idiomatic for the
   audience, with the original kept on screen if it's part of the brand.
 - **Puns are intended, not explained.** Show the wordplay once (a morph, a

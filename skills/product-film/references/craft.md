@@ -12,6 +12,14 @@
 
 ## Story and script
 
+- Start from a brief: who it's for, the tension, the promise, the voice, the
+  facts. Then find one throughline that opens the film and pays off at the
+  end. A script that walks through the interface step by step gives nobody a
+  reason to care: say what it means for the person, and let the picture show
+  the mechanics.
+- A promise names a pain the product removes. Baseline service ("every entry
+  is checked") is a claim to show, not a promise to close on.
+- Offer script directions as voiced reads, not as text.
 - One narrated line per scene. The line names what the scene shows; the
   scene shows what the line names. If a line has no picture, cut it; if a
   scene has no line, it's probably a transition.
@@ -53,6 +61,12 @@
   stray corner or misalignment gets noticed.
 - Device mockups: one phone, big enough to read; its text must be legible at
   1080p when it matters (zoom in rather than shrink).
+- Every film ships in 16:9 and 9:16, and the vertical cut is laid out for the
+  tall frame, not cropped. Show the whole phone there: a push-in that cuts it
+  off under the words reads as a mistake. Keep the logo, the promise and the
+  address clear of the caption and button areas social apps draw over.
+- Headlines and captions break the same way in both formats, three lines at
+  most, and long lines shrink to fit instead of overflowing.
 - Depth with restraint: 3D rotation, perspective, near-bright/far-dim fog and
   slight blur on far objects make networks and carousels feel alive.
 
@@ -62,6 +76,8 @@
   card animates beside the phone while the phone is tapped, the tap is missed.
   Sequence: the finger lands and presses → a beat (6–10 frames) → the result
   grows out of the pressed element → only then does nearby text change.
+- The camera arrives before the finger: push in, then tap.
+- An outline marks what the narrator names, as it is said, and only that.
 - Dim the room around the device during taps (a radial vignette) to point the
   eye.
 - Product moments that carry the message (a language switch, a status change)
@@ -105,19 +121,19 @@ on screen tells the story without narration.
 
 ## Direction doc template
 
-Keep one per brand (e.g. `docs/ux/video-direction.md`) and update it whenever
-the client approves or rejects something:
+Keep one per brand (`docs/video-direction.md`) and update it whenever the
+client approves or rejects something:
 
 ```markdown
 # <Brand> Video Direction
 ## The brand, spoken and shown   (name pronunciation, tagline, adaptations, logo moment)
 ## Story and claims              (what may be said, what was rejected)
 ## Narration                     (voices per language, why, kept takes)
-## Picture                       (real UI, example content, pacing rules)
+## Picture                       (real UI, example content, pacing rules, logo source file)
 ## Music and sound               (brief, master take, key, loudness)
-## Working together              (what to send for picks, how to deliver)
+## Working together              (what to send for picks, how to deliver, project commands)
 ## Decisions log                 | Asked for | Rejected | Chosen |
 ```
 
-Add a project skill that points to it so future sessions load it
-automatically.
+This is the project's whole share of the setup. This skill looks for the doc
+by name, so the project doesn't need a film skill that points to it.

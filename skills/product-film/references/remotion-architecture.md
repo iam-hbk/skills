@@ -100,6 +100,12 @@ Render the product's actual React components rather than redrawing them:
 - **Example data** lives in one module (profiles, channels, photos as data
   URLs if the image component only accepts https or data sources).
 
+When the components are too tied to the backend to render on their own,
+capture the running app instead: drive it in a browser with example data, hold
+its animations and step them on the film's clock, and record frame by frame.
+Keep the capture script with the film so the screens can be redone when the
+app changes. Redrawing the screens is never the fallback.
+
 ## Taps and measured boxes
 
 Don't guess where a button is. After the app screen renders, measure the
@@ -134,7 +140,8 @@ don't break the film.
 
 ## Audio in the composition
 
-- Narration: one `<Audio>` per scene at `scene.from + voFrom`.
+- Narration: one `<Audio>` for the whole take, or one per scene at
+  `scene.from + voFrom` when the film is voiced scene by scene.
 - Score: one `<Audio>` for the conformed file of that language, with volume
   ducked under narration (e.g. −8 dB, ramped over ~0.25 s around each read).
 - Effects: a cue list (frame, sound, gain) generated from the same timings as
